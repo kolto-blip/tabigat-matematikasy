@@ -1,0 +1,1048 @@
+<meta charset="utf-8">
+<title>Табиғат математикасы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky module strip on top, one reading column (~720px) with wider "lab" panels for interactive models */
+:root{
+  --bg:#F4F7F3; --surface:#FFFFFF; --sunk:#EAF0EA; --ink:#15241E; --muted:#56685F; --line:#D6DFD8;
+  --leaf:#1E6A50; --leaf-soft:#D9EDE3; --gold:#B87A0A; --gold-soft:#F6EAD0; --sky:#2B67A0; --sky-soft:#DCE8F4;
+  --ok:#1E7A45; --bad:#B3382C; --heat:#C2502E;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1613; --surface:#15201B; --sunk:#1B2822; --ink:#E4EDE8; --muted:#98AAA1; --line:#2A3A33;
+  --leaf:#5DC79C; --leaf-soft:#1D3A2E; --gold:#E8B44C; --gold-soft:#3A2F17; --sky:#7FB3E5; --sky-soft:#1A2D40;
+  --ok:#5BCB88; --bad:#F08273; --heat:#F08A5D; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1613; --surface:#15201B; --sunk:#1B2822; --ink:#E4EDE8; --muted:#98AAA1; --line:#2A3A33;
+  --leaf:#5DC79C; --leaf-soft:#1D3A2E; --gold:#E8B44C; --gold-soft:#3A2F17; --sky:#7FB3E5; --sky-soft:#1A2D40;
+  --ok:#5BCB88; --bad:#F08273; --heat:#F08A5D; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:720px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700}
+h3{font-size:1.05rem;font-weight:500}
+p{margin:0}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+a{color:var(--leaf)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:.95rem;white-space:nowrap}
+.brand b{color:var(--gold)}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 .82rem var(--f-body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chips button:hover{background:var(--sunk)}
+.progress{flex:none;font-size:.8rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.progress strong{color:var(--leaf)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:56px 40px}
+.hero-text{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hero-text .lead{font-size:1.15rem;color:var(--muted);max-width:34em}
+.phi{font-family:var(--f-mono);color:var(--gold);font-size:.95rem}
+.hero-art{position:relative;aspect-ratio:1;max-width:100%}
+.hero-art canvas{width:100%;height:100%;display:block}
+.hero-art figcaption{position:absolute;right:0;bottom:0;font-family:var(--f-mono);font-size:.78rem;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:4px}
+.subjects{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sunk);color:var(--ink)}
+.tag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* sections */
+section.block{padding-block:48px;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.note h3{font-size:.95rem}
+ul.clean{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.formula{font-family:var(--f-mono);background:var(--sunk);padding:12px 16px;border-radius:8px;font-size:1rem;overflow-x:auto;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.92em;margin:0 .12em}
+.frac>span{padding:0 .25em;white-space:nowrap}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.formula{line-height:2}
+.why{background:var(--gold-soft);border-radius:8px;padding:10px 14px;font-size:.93rem;display:flex;flex-direction:column;gap:4px}
+.why b:first-child{color:var(--gold)}
+.link-box{border-left:3px solid var(--gold);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:4px}
+.link-box .eyebrow{color:var(--gold)}
+
+/* lab */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;margin-block:8px}
+.lab-canvas{min-width:0;background:var(--sunk);border-radius:10px;overflow:hidden;position:relative}
+.lab-canvas canvas{display:block;width:100%}
+.lab-ctrl{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lab-ctrl .eyebrow{color:var(--leaf)}
+.ctrl{display:flex;flex-direction:column;gap:4px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.85rem;font-weight:500;gap:8px}
+.ctrl output{font-family:var(--f-mono);color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--leaf)}
+select,.btn,input[type=text]{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 10px}
+.btn{cursor:pointer;font-weight:600;background:var(--leaf);color:var(--surface);border-color:var(--leaf)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.readout{font-family:var(--f-mono);font-size:.85rem;background:var(--sunk);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:2px}
+.readout b{color:var(--leaf);font-weight:600}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:6px 4px;font:500 .8rem var(--f-body);cursor:pointer}
+#pend{touch-action:none;cursor:grab}
+pre.code .cm{color:var(--muted);font-family:var(--f-body);font-style:italic}
+pre.code .v{color:var(--gold);font-weight:600}
+.code-head .btn{white-space:nowrap}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#m1,#m2,#m3,#m4,#quiz,#gloss,#teacher{border-top:none}
+.chips button[aria-current="page"]{background:var(--leaf);border-color:var(--leaf);color:var(--surface)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;background:var(--surface);min-width:0}
+.pager a:hover{border-color:var(--leaf)}
+.pager a small{color:var(--muted);font-size:.78rem}
+.pager a.next{margin-left:auto;text-align:right}
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.mods a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.mods a:hover{border-color:var(--leaf)}
+.mods a .eyebrow{color:var(--gold)}
+.mods a h3{font-size:1rem}
+.mods a p{color:var(--muted);font-size:.92rem}
+@media (max-width:600px){.mods{grid-template-columns:1fr}}
+.check{display:flex;gap:8px;align-items:center;font-size:.85rem;cursor:pointer}
+.check input{accent-color:var(--leaf);width:16px;height:16px}
+.btnrow{display:flex;gap:8px}.btnrow .btn{flex:1}
+.exp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.exp-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.exp-head .eyebrow{color:var(--gold)}
+.exp-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
+.hyp{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.hyp legend{margin-bottom:6px;padding:0}
+ol.steps{margin:6px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px;font-size:.93rem}
+.sw{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--sunk);border-radius:10px;padding:12px 14px}
+.sw .t{font-family:var(--f-mono);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.sw .c{font-size:.88rem;color:var(--muted)}
+.sw .c b{color:var(--leaf);font-family:var(--f-mono)}
+.exp td.empty{color:var(--muted);font-size:.88rem;text-align:left}
+@media (max-width:860px){.exp-grid{grid-template-columns:1fr}}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.seg button[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--surface)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--muted);font-weight:600;background:var(--sunk)}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+td.hl{color:var(--gold);font-weight:600}
+
+/* task */
+.task{border:1px dashed var(--leaf);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;background:var(--leaf-soft)}
+.task-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.task-head .eyebrow{color:var(--leaf)}
+.done-pill{font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--ok);color:var(--surface)}
+.answer{display:flex;gap:8px;flex-wrap:wrap}
+.answer input{flex:1;min-width:120px}
+.fb{font-size:.9rem;min-height:1.4em}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+details.hint summary{cursor:pointer;font-size:.88rem;color:var(--muted)}
+details.hint p{font-size:.9rem;margin-top:6px}
+pre.code{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0;font-family:var(--f-mono);font-size:.85rem;background:var(--sunk);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0;line-height:1.5}
+
+/* quiz */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.q legend{font-weight:600;padding:0}
+.q fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.93rem}
+.opt:hover{background:var(--sunk)}
+.opt.right{border-color:var(--ok);background:var(--leaf-soft)}
+.opt.wrong{border-color:var(--bad)}
+.q .expl{font-size:.88rem;color:var(--muted)}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.score .big{font-family:var(--f-display);font-size:1.8rem;color:var(--leaf);font-variant-numeric:tabular-nums}
+
+dl.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0}
+dl.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+dl.gloss dt{font-weight:700}
+dl.gloss dd{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+footer{padding-block:32px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-block:32px 24px}
+  .hero-art{max-width:340px;justify-self:center;width:100%}
+  .lab{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+}
+@media (max-width:600px){ .grid2,dl.gloss{grid-template-columns:1fr} .brand{display:none} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<nav class="nav" aria-label="Модульдер">
+  <div class="wrap nav-in">
+    <span class="brand">Табиғат <b>φ</b></span>
+    <div class="chips" id="chips">
+      <button data-go="home">Басты бет</button>
+      <button data-go="m1">1. Фибоначчи</button>
+      <button data-go="m2">2. Өсу функциялары</button>
+      <button data-go="m3">3. Тербелістер</button>
+      <button data-go="m4">4. Фракталдар</button>
+      <button data-go="quiz">Тест</button>
+      <button data-go="gloss">Глоссарий</button>
+      <button data-go="teacher">Мұғалімге</button>
+    </div>
+    <span class="progress" id="progress" aria-live="polite">Орындалды: <strong>0</strong>/9</span>
+  </div>
+</nav>
+
+<main>
+<header class="wrap hero">
+  <div class="hero-text">
+    <span class="eyebrow">10–11 сынып · Кіріктірілген цифрлық оқу ресурсы</span>
+    <h1>Табиғат математикасы</h1>
+    <p class="lead">Күнбағыстың тұқымы, бактериялардың көбеюі, маятниктің тербелісі, ағаштың бұтақтары. Төрт модульде осы құбылыстардың артында тұрған математикалық заңдылықтарды зерттеу жұмыстары арқылы өзіңіз ашасыз: болжам жасайсыз, өлшейсіз, кестеге жазасыз, қорытынды шығарасыз.</p>
+    <div class="subjects">
+      <span class="tag"><i style="background:var(--gold)"></i>Алгебра және анализ бастамалары</span>
+      <span class="tag"><i style="background:var(--leaf)"></i>Биология</span>
+      <span class="tag"><i style="background:var(--sky)"></i>Физика</span>
+      <span class="tag"><i style="background:var(--muted)"></i>Информатика</span>
+    </div>
+    <p class="phi">φ = <span class="frac"><span>1 + √5</span><span>2</span></span> ≈ 1,6180339…</p>
+  </div>
+  <figure class="hero-art" style="margin:0">
+    <canvas id="heroSun" aria-label="Алтын бұрышпен орналасқан 600 тұқымнан тұратын күнбағыс моделі" role="img"></canvas>
+    <figcaption>n = 600 · 137,508°</figcaption>
+  </figure>
+</header>
+
+<!-- ABOUT -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head col">
+      <span class="eyebrow">Ресурс туралы</span>
+      <h2>Не үйренесіз және қалай жұмыс істейсіз</h2>
+      <p class="muted">Әр модуль бір табиғи құбылысты бірнеше пәннің көзімен қарастырады: математика модель береді, биология немесе физика оны нақты мысалмен толтырады, информатика модельді есептеп, бейнелейді.</p>
+    </div>
+    <div class="grid3">
+      <div class="note"><h3>Оқу мақсаттары</h3>
+        <ul class="clean">
+          <li>Тізбектер мен олардың шегін табиғи мысалдармен түсіндіру</li>
+          <li>Көрсеткіштік және логистикалық функцияларды популяция өсуін сипаттауға қолдану</li>
+          <li>Гармоникалық тербелісті тригонометриялық функциямен модельдеу</li>
+          <li>Рекурсия мен өзін-өзі ұқсастықты фракталдар арқылы зерттеу</li>        </ul></div>
+      <div class="note"><h3>Жұмыс тәртібі</h3>
+        <ul class="clean">
+          <li>Теорияны оқыңыз</li>
+          <li>Зертханада параметрлерді өзгертіп, бақылау жасаңыз</li>
+          <li>Зерттеу жұмысында болжам жасап, өлшеулерді кестеге жазып, қорытынды шығарыңыз</li>
+          <li>Модуль соңындағы тапсырманы орындап, жауапты тексеріңіз</li>
+          <li>Соңында 10 сұрақтық тестті тапсырыңыз</li>
+        </ul></div>
+      <div class="note"><h3>Кіріктіру деңгейі</h3>
+        <p class="muted" style="font-size:.93rem">Пәнаралық байланыс <b>модель → құбылыс → есептеу</b> үштігі арқылы жүреді. Әр модульдің «Пәнаралық байланыс» блогы қай пәннің қандай тақырыбына сүйенетінін көрсетеді.</p>
+        <p class="muted" style="font-size:.93rem">Ұзақтығы: 4 сабақ + 1 қорытынды сабақ (әрқайсысы 45 мин).</p></div>
+    </div>
+    <div class="mods">
+      <a href="#m1"><span class="eyebrow">1-модуль · Математика + Биология</span><h3>Фибоначчи сандары және алтын қима</h3><p>Күнбағыс моделі, тұқымдардың тығыздығын зерттеу</p></a>
+      <a href="#m2"><span class="eyebrow">2-модуль · Математика + Биология</span><h3>Популяция қалай өседі</h3><p>Петри табақшасы, көрсеткіштік және логистикалық өсу</p></a>
+      <a href="#m3"><span class="eyebrow">3-модуль · Математика + Физика</span><h3>Тербелістер</h3><p>Маятник, секундомермен өлшеу, g мәнін табу</p></a>
+      <a href="#m4"><span class="eyebrow">4-модуль · Математика + Информатика</span><h3>Фракталдар</h3><p>Фракталдық ағаш, рекурсия, Кох қар ұшқыны</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 1 -->
+<section class="block" id="m1">
+  <div class="wrap stack">
+    <div class="sec-head col">
+      <span class="eyebrow">1-модуль · Математика + Биология</span>
+      <h2>Фибоначчи сандары және алтын қима</h2>
+      <p><b>Оқу мақсаты:</b> рекуррентті тізбекті құру, көршілес мүшелер қатынасының φ санына жақындайтынын көрсету, филлотаксис құбылысын түсіндіру.</p>
+    </div>
+    <div class="col stack">
+      <p>Фибоначчи тізбегінде әрбір мүше алдыңғы екі мүшенің қосындысына тең. Бұл <b>рекуррентті</b> формуламен беріледі:</p>
+      <div class="formula">F<sub>1</sub> = 1,  F<sub>2</sub> = 1,  F<sub>n</sub> = F<sub>n−1</sub> + F<sub>n−2</sub>  (n ≥ 3)</div>
+      <p>Тізбек: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, … Көршілес мүшелердің қатынасы <span class="frac"><span>F<sub>n+1</sub></span><span>F<sub>n</sub></span></span> шегі <b>алтын қима</b> санына ұмтылады:</p>
+      <div class="formula">lim<sub>n→∞</sub> <span class="frac"><span>F<sub>n+1</sub></span><span>F<sub>n</sub></span></span> = φ = <span class="frac"><span>1 + √5</span><span>2</span></span> ≈ 1,618</div>
+      <div class="why"><b>Бұл бөлшектің тақырыпқа қатысы</b><span><span class="frac"><span>F<sub>n+1</sub></span><span>F<sub>n</sub></span></span> бөлшегі көршілес екі Фибоначчи санын салыстырады. Табиғатта бұл сандар өсімдіктердегі спиральдар санына сәйкес келеді. Мысалы, күнбағыста <span class="frac"><span>55</span><span>34</span></span> ≈ 1,618, ананаста <span class="frac"><span>13</span><span>8</span></span> = 1,625. Демек бұл бөлшек өсімдіктің неге φ санына «бағынатынын» көрсетеді.</span></div>
+      <p>Төмендегі кесте қатынастың φ санына қаншалықты тез жақындайтынын көрсетеді.</p>
+    </div>
+    <div class="tbl-wrap col"><table id="fibTable">
+      <thead><tr><th>n</th><th style="text-align:right">F<sub>n</sub></th><th style="text-align:right"><span class="frac"><span>F<sub>n+1</sub></span><span>F<sub>n</sub></span></span></th><th style="text-align:right">|φ − қатынас|</th></tr></thead>
+      <tbody></tbody></table></div>
+
+    <div class="col stack">
+      <h3>Филлотаксис: өсімдік неге «алтын бұрышты» таңдайды?</h3>
+      <p>Өсімдік жаңа тұқымды (жапырақты) алдыңғысынан тұрақты бұрышқа бұрып орналастырады. Бұл бұрыш <b>алтын бұрыш</b> болса, 360° · (1 − <span class="frac"><span>1</span><span>φ</span></span>) ≈ 137,5°, тұқымдар бір-бірін көлегейлемей, кеңістікті ең тығыз толтырады. Нәтижесінде екі бағытта спиральдар пайда болады, ал олардың саны көбіне көршілес Фибоначчи сандары болады: 21 және 34, 34 және 55.</p>
+      <div class="why"><b>Бұл бөлшектің тақырыпқа қатысы</b><span><span class="frac"><span>1</span><span>φ</span></span> ≈ 0,618 бөлшегі толық айналымның (360°) қандай бөлігін өткізіп жіберу керегін көрсетеді. 1 − <span class="frac"><span>1</span><span>φ</span></span> ≈ 0,382, ал 360° · 0,382 ≈ 137,5°. φ «ең иррационал» сан болғандықтан, бұл бұрышпен орналасқан тұқымдар ешқашан бір түзудің бойына қайта түспейді. Сондықтан күнбағыс ортасы саңылаусыз толады.</span></div>
+    </div>
+
+    <div class="lab" aria-label="Филлотаксис зертханасы">
+      <div class="lab-canvas"><canvas id="phyllo" height="420" role="img" aria-label="Тұқымдар моделі"></canvas></div>
+      <div class="lab-ctrl">
+        <span class="eyebrow">Зертхана · Күнбағыс моделі</span>
+        <div class="ctrl"><label for="angle">Бұру бұрышы <output id="angleOut">137,508°</output></label>
+          <input type="range" id="angle" min="130" max="145" step="0.001" value="137.508">
+          <div class="seg" id="anglePresets" aria-label="Бұрышты таңдау">
+            <button aria-pressed="false" data-a="130">130°</button><button aria-pressed="false" data-a="135">135°</button><button aria-pressed="false" data-a="137">137°</button><button aria-pressed="true" data-a="137.508">137,5°</button><button aria-pressed="false" data-a="138">138°</button><button aria-pressed="false" data-a="140">140°</button>
+          </div></div>
+        <div class="ctrl"><label for="seeds">Тұқым саны <output id="seedsOut">500</output></label>
+          <input type="range" id="seeds" min="50" max="1200" step="10" value="500"></div>
+        <div class="ctrl"><label>Спиральдарды көрсету (әр k-шы тұқымды қосу)</label>
+          <div class="seg" id="spiral">
+            <button aria-pressed="false" data-k="0">жоқ</button>
+            <button aria-pressed="false" data-k="13">13</button>
+            <button aria-pressed="true" data-k="21">21</button>
+            <button aria-pressed="false" data-k="34">34</button>
+          </div></div>
+        <button class="btn ghost" id="goldenBtn">Алтын бұрышқа қайтару</button>
+        <div class="readout"><span>θ = 360°·(1 − <span class="frac"><span>1</span><span>φ</span></span>)</span><span>= <b>137,508°</b></span><span>Толтыру тиімділігі: <b id="uniOut">—</b></span></div>
+        <p class="muted" style="font-size:.85rem">Бұрышты 137,0° немесе 138,0° етіп көріңіз: тұқымдар арасында бос «сәулелер» пайда болады.</p>
+      </div>
+    </div>
+
+    <div class="exp" data-exp="e1"></div>
+
+    <div class="link-box col"><span class="eyebrow">Пәнаралық байланыс</span>
+      <p><b>Биология (10 сынып, өсімдіктердің өсуі мен дамуы):</b> жапырақтардың сабақта орналасуы, ананас пен шырша бүрі қабыршақтарының спиральдары.<br><b>Информатика:</b> рекурсия және цикл арқылы тізбекті есептеу.</p></div>
+
+    <div class="task col" data-task="t1">
+      <div class="task-head"><span class="eyebrow">Тапсырма 1</span><span class="done-pill" hidden>Орындалды</span></div>
+      <p>Шырша бүрінде бір бағытта 8 спираль бар. Екінші бағыттағы спиральдар саны — Фибоначчи тізбегінде 8-ден кейін келетін сан. Екі бағыттағы спиральдардың жалпы саны қанша?</p>
+      <div class="answer"><input type="text" id="t1in" inputmode="decimal" aria-label="Жауап" placeholder="Жауап"><button class="btn" data-check="t1">Тексеру</button></div>
+      <p class="fb" id="t1fb" aria-live="polite"></p>
+      <details class="hint"><summary>Кеңес</summary><p>8-ден кейінгі Фибоначчи саны: 5 + 8 = ?. Содан кейін екі санды қосыңыз.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2 -->
+<section class="block" id="m2">
+  <div class="wrap stack">
+    <div class="sec-head col">
+      <span class="eyebrow">2-модуль · Математика + Биология + Экология</span>
+      <h2>Популяция қалай өседі: көрсеткіштік және логистикалық модельдер</h2>
+      <p><b>Оқу мақсаты:</b> көрсеткіштік функцияның қасиеттерін популяция өсуімен байланыстыру, ортаның сыйымдылығы ұғымын логистикалық модель арқылы түсіндіру.</p>
+    </div>
+    <div class="col stack">
+      <p>Қоректік зат шексіз болса, бактериялар тұрақты уақыт сайын екі еселенеді. Мұндай өсу <b>көрсеткіштік функциямен</b> сипатталады:</p>
+      <div class="formula">N(t) = N₀ · eʳᵗ</div>
+      <p>Мұндағы N₀ — бастапқы сан, r — өсу жылдамдығы (сағ⁻¹), t — уақыт. Бірақ табиғатта ресурс шектеулі. Популяция ортаның сыйымдылығына (K) жақындағанда өсу баяулайды. Бұл <b>логистикалық модель</b>:</p>
+      <div class="formula">N(t) = <span class="frac"><span>K</span><span>1 + <span class="frac"><span>K − N₀</span><span>N₀</span></span> · e⁻ʳᵗ</span></span></div>
+      <p>Логистикалық қисық S әрпіне ұқсайды. Ең жылдам өсу N = <span class="frac"><span>K</span><span>2</span></span> нүктесінде болады.</p>
+      <div class="why"><b>Бұл бөлшектің тақырыпқа қатысы</b><span>Бөлшектің алымындағы K — ортаның сыйымдылығы, яғни табиғат «рұқсат ететін» ең көп дарақ саны. Уақыт өткен сайын e⁻ʳᵗ нөлге жақындайды, бөлімі 1-ге ұмтылады, сондықтан N(t) → K. <span class="frac"><span>K − N₀</span><span>N₀</span></span> бөлшегі популяцияның ортаны толтыруына әлі қанша «орын» қалғанын көрсетеді. Мысалы, Балқаштағы балық немесе даладағы сарышұнақ саны осылай шектеледі: қорек пен орын таусылғанда өсу тоқтайды.</span></div>
+    </div>
+
+    <div class="lab" aria-label="Популяция зертханасы">
+      <div class="lab-canvas"><canvas id="pop" height="380" role="img" aria-label="Популяция өсуінің графигі"></canvas></div>
+      <div class="lab-ctrl">
+        <span class="eyebrow">Зертхана · Бактериялар колониясы</span>
+        <div class="ctrl"><label for="n0">Бастапқы сан N₀ <output id="n0Out">50</output></label>
+          <input type="range" id="n0" min="10" max="400" step="10" value="50"></div>
+        <div class="ctrl"><label for="rr">Өсу жылдамдығы r <output id="rOut">0,50</output></label>
+          <input type="range" id="rr" min="0.1" max="1.2" step="0.05" value="0.5"></div>
+        <div class="ctrl"><label for="kk">Ортаның сыйымдылығы K <output id="kOut">2000</output></label>
+          <input type="range" id="kk" min="500" max="5000" step="100" value="2000"></div>
+        <div class="lab-canvas"><canvas id="dish" height="170" role="img" aria-label="Петри табақшасындағы бактериялар колониясы"></canvas></div>
+        <button class="btn" id="growBtn">Колонияны өсіру</button>
+        <div class="readout" id="popRead"></div>
+        <p class="muted" style="font-size:.85rem"><span style="color:var(--gold)">━</span> көрсеткіштік &nbsp; <span style="color:var(--leaf)">━</span> логистикалық &nbsp; <span style="color:var(--muted)">┅</span> K</p>
+      </div>
+    </div>
+
+    <div class="exp" data-exp="e2"></div>
+
+    <div class="link-box col"><span class="eyebrow">Пәнаралық байланыс</span>
+      <p><b>Биология (11 сынып, популяциялар экологиясы):</b> популяция саны, туу мен өлім, ортаның шектеуші факторлары.<br><b>Алгебра (11 сынып):</b> көрсеткіштік функция, логарифм, туынды арқылы өсу жылдамдығын табу.</p></div>
+
+    <div class="task col" data-task="t2">
+      <div class="task-head"><span class="eyebrow">Тапсырма 2</span><span class="done-pill" hidden>Орындалды</span></div>
+      <p>Ішек таяқшасы (E. coli) қолайлы жағдайда әр 20 минут сайын бөлінеді. Бір бактериядан 4 сағаттан кейін қанша бактерия болады? (Ресурс шектелмеген деп есептеңіз.)</p>
+      <div class="answer"><input type="text" id="t2in" inputmode="decimal" aria-label="Жауап" placeholder="Жауап"><button class="btn" data-check="t2">Тексеру</button></div>
+      <p class="fb" id="t2fb" aria-live="polite"></p>
+      <details class="hint"><summary>Кеңес</summary><p>4 сағатта неше рет 20 минут бар? Бөліну саны k болса, бактериялар саны 2ᵏ.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3 -->
+<section class="block" id="m3">
+  <div class="wrap stack">
+    <div class="sec-head col">
+      <span class="eyebrow">3-модуль · Математика + Физика + Биология</span>
+      <h2>Тербелістер: синусоида маятникте және жүректе</h2>
+      <p><b>Оқу мақсаты:</b> гармоникалық тербелісті тригонометриялық функциямен сипаттау, математикалық маятник периодының ұзындық пен еркін түсу үдеуіне тәуелділігін зерттеу.</p>
+    </div>
+    <div class="col stack">
+      <p>Кіші бұрышпен ауытқыған маятник <b>гармоникалық тербеліс</b> жасайды. Оның ауытқу бұрышы уақыт бойынша косинус заңымен өзгереді:</p>
+      <div class="formula">θ(t) = θ₀ · cos<span class="frac"><span>2πt</span><span>T</span></span>,     T = 2π · √<span class="frac"><span>L</span><span>g</span></span></div>
+      <p>Период тек жіптің ұзындығына (L) және еркін түсу үдеуіне (g) тәуелді, жүктің массасына тәуелді емес. Маятникті Айға апарсақ, g кішірейеді, сондықтан тербеліс баяулайды.</p>
+      <div class="why"><b>Бұл бөлшектердің тақырыпқа қатысы</b><span><span class="frac"><span>t</span><span>T</span></span> бөлшегі уақыттың неше толық тербеліске тең екенін көрсетеді. Ол бүтін сан болғанда маятник бастапқы орнына қайта келеді. <span class="frac"><span>L</span><span>g</span></span> бөлшегінде алымы (ұзындық) өссе, тербеліс баяулайды, ал бөлімі (тартылыс) өссе, жылдамдайды. Табиғатта адам мен жануарлардың аяғы да маятник сияқты тербеледі: аяғы ұзын жануар (түйе, жираф) баяу, ал аяғы қысқа жануар (тышқан) жиі адымдайды.</span></div>
+    </div>
+
+    <div class="lab" aria-label="Маятник зертханасы">
+      <div class="stack" style="gap:8px;min-width:0"><div class="lab-canvas"><canvas id="pend" height="380" role="img" aria-label="Маятник және оның тербеліс графигі. Жүкті сүйреп ауытқытуға болады"></canvas></div>
+        <p class="muted" style="font-size:.85rem">Жүкті тышқанмен немесе саусақпен ұстап, бір жаққа тартыңыз да, жіберіңіз. Маятник сол бұрыштан тербеле бастайды (ең көбі 45°).</p></div>
+      <div class="lab-ctrl">
+        <span class="eyebrow">Зертхана · Математикалық маятник</span>
+        <div class="ctrl"><label for="len">Ұзындығы L <output id="lenOut">1,00 м</output></label>
+          <input type="range" id="len" min="0.25" max="4" step="0.05" value="1"></div>
+        <div class="ctrl"><label for="amp">Бастапқы бұрыш θ₀ <output id="ampOut">15°</output></label>
+          <input type="range" id="amp" min="5" max="45" step="1" value="15"></div>
+        <div class="ctrl"><label for="mass">Жүктің массасы m <output id="massOut">0,5 кг</output></label>
+          <input type="range" id="mass" min="0.1" max="1" step="0.1" value="0.5"></div>
+        <div class="ctrl"><label>Планета</label>
+          <div class="seg" id="planet">
+            <button aria-pressed="true" data-g="9.81">Жер</button>
+            <button aria-pressed="false" data-g="3.71">Марс</button>
+            <button aria-pressed="false" data-g="1.62">Ай</button>
+          </div></div>
+        <button class="btn ghost" id="pendBtn">Тоқтату</button>
+        <div class="readout" id="pendRead"></div>
+      </div>
+    </div>
+
+    <div class="exp" data-exp="e3"></div>
+
+    <div class="link-box col"><span class="eyebrow">Пәнаралық байланыс</span>
+      <p><b>Физика (10 сынып, механикалық тербелістер):</b> период, жиілік, амплитуда.<br><b>Биология:</b> жүрек ырғағы мен тәуліктік биоырғақтар да периодты процестер. Тыныштықтағы жүрек жиілігі минутына 60–80 соққы, яғни периоды шамамен 0,75–1 с.<br><b>Алгебра:</b> y = A·sin(ωx + φ₀) функциясының графигі мен түрлендірулері.</p></div>
+
+    <div class="task col" data-task="t3">
+      <div class="task-head"><span class="eyebrow">Тапсырма 3</span><span class="done-pill" hidden>Орындалды</span></div>
+      <p>Ұзындығы 2,5 м маятниктің Жердегі (g = 9,81 м/с²) тербеліс периодын табыңыз. Жауапты секундпен, жүздік үлеске дейін дөңгелектеп жазыңыз.</p>
+      <div class="answer"><input type="text" id="t3in" inputmode="decimal" aria-label="Жауап" placeholder="мысалы, 1,23"><button class="btn" data-check="t3">Тексеру</button></div>
+      <p class="fb" id="t3fb" aria-live="polite"></p>
+      <details class="hint"><summary>Кеңес</summary><p>T = 2π·√<span class="frac"><span>2,5</span><span>9,81</span></span>. Алдымен түбір астындағы өрнекті есептеңіз. Нәтижені зертханадағы L = 2,50 м мәнімен салыстырыңыз.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 4 -->
+<section class="block" id="m4">
+  <div class="wrap stack">
+    <div class="sec-head col">
+      <span class="eyebrow">4-модуль · Математика + Информатика + Биология</span>
+      <h2>Фракталдар: бөлшегі бүтінге ұқсайтын пішіндер</h2>
+      <p><b>Оқу мақсаты:</b> өзін-өзі ұқсастық ұғымын түсіндіру, рекурсивті алгоритм құру, геометриялық прогрессияны фрактал параметрлерін есептеуге қолдану.</p>
+    </div>
+    <div class="col stack">
+      <p><b>Фрактал</b> дегеніміз кез келген бөлігі бүтін пішіннің кішірейтілген көшірмесіне ұқсайтын фигура. Ағаштың бұтағы кішкентай ағашқа ұқсайды, қырыққұлақ жапырағының әр бөлігі тұтас жапыраққа ұқсайды. Адамның өкпесіндегі бронхтар да осылай тармақталады.</p>
+      <p>Фракталдық ағаш <b>рекурсия</b> арқылы салынады: діңді сызамыз да, оның ұшынан кішірейтілген екі ағашты бұрып саламыз. Әр деңгейде бұтақ саны екі есе артады, сондықтан n деңгейлі ағашта барлығы 2ⁿ − 1 бұтақ болады.</p>
+    </div>
+
+    <div class="lab" aria-label="Фрактал зертханасы">
+      <div class="lab-canvas"><canvas id="tree" height="400" role="img" aria-label="Фракталдық ағаш"></canvas></div>
+      <div class="lab-ctrl">
+        <span class="eyebrow">Зертхана · Фракталдық ағаш</span>
+        <div class="ctrl"><label for="depth">Рекурсия тереңдігі n <output id="depthOut">9</output></label>
+          <input type="range" id="depth" min="1" max="12" step="1" value="9"></div>
+        <div class="ctrl"><label for="tang">Тармақталу бұрышы <output id="tangOut">25°</output></label>
+          <input type="range" id="tang" min="5" max="60" step="1" value="25"></div>
+        <div class="ctrl"><label for="ratio">Кішірею коэффициенті q <output id="ratioOut">0,72</output></label>
+          <input type="range" id="ratio" min="0.55" max="0.8" step="0.01" value="0.72"></div>
+        <div class="readout" id="treeRead"></div>
+      </div>
+    </div>
+
+    <div class="col stack">
+      <h3>Кох қар ұшқыны</h3>
+      <p>Әр қадамда кесіндінің ортаңғы үштен бірі орнына тең қабырғалы үшбұрыштың екі қабырғасы қойылады. Кесінділер саны 4 есе артады, ұзындығы 3 есе кемиді. Демек периметр әр қадамда <b><span class="frac"><span>4</span><span>3</span></span> есе</b> өседі:</p>
+      <div class="formula">P<sub>n</sub> = P₀ · <span style="font-size:1.4em">(</span><span class="frac"><span>4</span><span>3</span></span><span style="font-size:1.4em">)</span><sup>n</sup></div>
+      <p>Периметр шексіз өседі, ал аудан шектеулі болып қалады.</p>
+      <div class="why"><b>Бұл бөлшектің тақырыпқа қатысы</b><span><span class="frac"><span>4</span><span>3</span></span> бөлшегінде алымы 4 — бір кесіндінің орнына пайда болатын жаңа кесінділер саны, бөлімі 3 — әр кесіндінің неше есе кішірейетіні. Бөлшек 1-ден үлкен болғандықтан, «ұсақтаған» сайын шекара ұзарады. Табиғатта дәл осылай болады: Каспий теңізінің жағалау сызығын картадан өлшесеңіз бір ұзындық, ал әр шығанақ пен тасты ескеріп өлшесеңіз анағұрлым үлкен ұзындық шығады. Қар ұшқыны, жапырақ жиегі, бұлт шекарасы да осындай.</span></div>
+    </div>
+    <div class="tbl-wrap col"><table id="kochTable">
+      <thead><tr><th>Қадам n</th><th style="text-align:right">Кесінді саны</th><th style="text-align:right">Периметр (P₀ = 3)</th></tr></thead>
+      <tbody></tbody></table></div>
+
+    <div class="exp" data-exp="e4"></div>
+
+    <div class="link-box col"><span class="eyebrow">Пәнаралық байланыс</span>
+      <p><b>Информатика (10 сынып, рекурсивті алгоритмдер):</b> тоқтау шарты, шақырулар стегі.<br><b>Биология:</b> тыныс алу және қан айналым жүйелерінің тармақталуы бет ауданын арттырады.<br><b>Алгебра:</b> геометриялық прогрессия, n-ші мүше және қосынды формулалары.</p></div>
+
+    <div class="task col" data-task="t4">
+      <div class="task-head"><span class="eyebrow">Тапсырма 4</span><span class="done-pill" hidden>Орындалды</span></div>
+      <p>Кох қар ұшқынының бастапқы периметрі P₀ = 27 см. 3-қадамнан кейінгі периметр қанша сантиметр болады?</p>
+      <div class="answer"><input type="text" id="t4in" inputmode="decimal" aria-label="Жауап" placeholder="Жауап, см"><button class="btn" data-check="t4">Тексеру</button></div>
+      <p class="fb" id="t4fb" aria-live="polite"></p>
+      <details class="hint"><summary>Кеңес</summary><p>P₃ = 27 · (<span class="frac"><span>4</span><span>3</span></span>)³ = 27 · <span class="frac"><span>64</span><span>27</span></span>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="block" id="quiz">
+  <div class="wrap stack">
+    <div class="sec-head col">
+      <span class="eyebrow">Қорытынды бағалау</span>
+      <h2>Тест: 10 сұрақ</h2>
+      <p class="muted">Барлық сұраққа жауап беріп, «Нәтижені көру» батырмасын басыңыз. 8 және одан жоғары дұрыс жауап тест тапсырылды деп есептеледі.</p>
+    </div>
+    <form id="quizForm" class="stack col"></form>
+    <div class="score col" id="scoreBox" hidden>
+      <span class="big" id="scoreNum">0/10</span>
+      <p id="scoreText"></p>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="block" id="gloss">
+  <div class="wrap stack">
+    <div class="sec-head col"><span class="eyebrow">Анықтамалық</span><h2>Глоссарий</h2></div>
+    <dl class="gloss" id="glossList"></dl>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section class="block" id="teacher">
+  <div class="wrap stack">
+    <div class="sec-head col">
+      <span class="eyebrow">Мұғалімге арналған бөлім</span>
+      <h2>Сабақтардың құрылымы мен бағалау</h2>
+      <p class="muted">Ресурсты сыныпта интерактивті тақтадан көрсетуге немесе оқушылардың жеке құрылғыларында өз бетімен жұмыс істеуге болады.</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Сабақ</th><th>Тақырып</th><th>Кіріктірілетін пәндер</th><th>Әдістер мен әрекеттер</th><th>Нәтиже</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Фибоначчи сандары және алтын қима</td><td>Алгебра, биология</td><td>Табиғи нысандарды (бүр, ананас) бақылау, кестені толтыру, зертханада бұрышты өзгерту</td><td>Тапсырма 1, φ шегін түсіндіру</td></tr>
+        <tr><td>2</td><td>Көрсеткіштік және логистикалық өсу</td><td>Алгебра, биология, экология</td><td>Жұптық жұмыс: модель параметрлерін өзгертіп, қорытынды жасау; пікірталас «Неліктен популяция шексіз өспейді?»</td><td>Тапсырма 2, график талдауы</td></tr>
+        <tr><td>3</td><td>Гармоникалық тербелістер</td><td>Алгебра, физика, биология</td><td>Нақты маятникпен тәжірибе (жіп + жүк, секундомер), нәтижені модельмен салыстыру; өз пульсін өлшеу</td><td>Тапсырма 3, тәжірибе хаттамасы</td></tr>
+        <tr><td>4</td><td>Фракталдар және рекурсия</td><td>Алгебра, информатика, биология</td><td>Зертханада ағаштың параметрлерін өзгертіп, бұтақтарды санау; Кох ұшқынын қағазда 2 қадамға дейін салу</td><td>Тапсырма 4, жұмыс істейтін бағдарлама</td></tr>
+        <tr><td>5</td><td>Қорытынды сабақ</td><td>Барлығы</td><td>Тест, топтық жоба: «Менің айналамдағы математика» (фото + математикалық сипаттама)</td><td>Тест нәтижесі, жоба қорғау</td></tr>
+      </tbody></table></div>
+    <div class="grid2">
+      <div class="note"><h3>Бағалау критерийлері</h3>
+        <ul class="clean">
+          <li>Математикалық модельді құбылыспен дұрыс байланыстырады</li>
+          <li>Формула бойынша есептеулерді дұрыс орындайды</li>
+          <li>Параметр өзгерісінің нәтижеге әсерін түсіндіреді</li>
+          <li>Пәнаралық байланыстарды өз мысалдарымен көрсетеді</li>
+        </ul></div>
+      <div class="note"><h3>Дескрипторлар (жоба бойынша)</h3>
+        <ul class="clean">
+          <li>Табиғи нысанды суретке түсіреді және сипаттайды</li>
+          <li>Нысандағы заңдылықты атайды (тізбек, функция, тербеліс, фрактал)</li>
+          <li>Кем дегенде бір өлшеу немесе есептеу жүргізеді</li>
+          <li>Қорытындыны 2–3 минутта баяндайды</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">«Табиғат математикасы» — 10–11 сыныптарға арналған кіріктірілген цифрлық оқу ресурсы. Математика · Биология · Физика · Информатика.</div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt=(x,d=2)=>{const s=Math.abs(x).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (x<0&&+s.join('.')!==0?'−':'')+s.join(',');};
+const PHI=(1+Math.sqrt(5))/2, GOLD=360*(1-1/PHI);
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* pages: one view at a time, chosen by the link's #hash */
+const PAGES=[['home','Басты бет'],['m1','1. Фибоначчи сандары'],['m2','2. Популяция өсуі'],['m3','3. Тербелістер'],['m4','4. Фракталдар'],['quiz','Тест'],['gloss','Глоссарий'],['teacher','Мұғалімге']];
+PAGES.forEach(([id],i)=>{ if(id==='home') return;
+  const prev=PAGES[i-1], next=PAGES[i+1], wrap=document.querySelector('#'+id+' > .wrap');
+  wrap.insertAdjacentHTML('beforeend',`<nav class="pager" aria-label="Беттер">`+
+    `<a class="prev" href="#${prev[0]}"><small>← Алдыңғы</small>${prev[1]}</a>`+
+    (next?`<a class="next" href="#${next[0]}"><small>Келесі →</small>${next[1]}</a>`:'')+`</nav>`);
+});
+let curPage=null;
+function showPage(){
+  let v=location.hash.slice(1); if(v==='about') v='home'; if(!PAGES.some(p=>p[0]===v)) v='home';
+  const changed=v!==curPage; curPage=v;
+  $('.hero').hidden=v!=='home'; $('#about').hidden=v!=='home';
+  PAGES.forEach(([id])=>{ if(id!=='home') $('#'+id).hidden=id!==v; });
+  $$('#chips button').forEach(b=>{ if(b.dataset.go===v){b.setAttribute('aria-current','page');b.scrollIntoView({block:'nearest',inline:'nearest'});} else b.removeAttribute('aria-current'); });
+  if(changed) window.scrollTo(0,0);
+  requestAnimationFrame(()=>{ if(typeof drawAll==='function') drawAll(); });
+}
+$$('#chips button').forEach(b=>b.addEventListener('click',()=>{ location.hash=b.dataset.go; }));
+addEventListener('hashchange',showPage);
+
+/* progress */
+let done={};
+try{done=JSON.parse(localStorage.getItem('tm-done')||'{}')}catch(e){done={}}
+function saveDone(){try{localStorage.setItem('tm-done',JSON.stringify(done))}catch(e){}}
+function renderProgress(){
+  const n=['t1','t2','t3','t4','e1','e2','e3','e4','quiz'].filter(k=>done[k]).length;
+  $('#progress').innerHTML='Орындалды: <strong>'+n+'</strong>/9';
+  $$('.exp').forEach(x=>{const p=x.querySelector('.exp-head .done-pill');if(p)p.hidden=!done[x.dataset.exp]});
+  $$('.task').forEach(t=>{t.querySelector('.done-pill').hidden=!done[t.dataset.task]});
+}
+
+/* canvas helper */
+function setup(cv){
+  const w=cv.parentElement.clientWidth, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  const dpr=window.devicePixelRatio||1;
+  const W=Math.round(w*dpr), H=Math.round(h*dpr);
+  if(cv.width!==W) cv.width=W; if(cv.height!==H) cv.height=H; cv.style.height=h+'px';
+  const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+  return {c,w,h};
+}
+
+/* phyllotaxis */
+function sunflower(cv,n,angle,k,square){
+  let c,w,h;
+  if(square){const s=cv.parentElement.clientWidth;const dpr=devicePixelRatio||1;cv.width=s*dpr;cv.height=s*dpr;c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);w=h=s;}
+  else ({c,w,h}=setup(cv));
+  c.clearRect(0,0,w,h);
+  const R=Math.min(w,h)/2-10, sc=R/Math.sqrt(n), a=angle*Math.PI/180;
+  const gold=css('--gold'), leaf=css('--leaf'), muted=css('--muted');
+  const P=i=>{const r=sc*Math.sqrt(i),t=i*a;return [w/2+r*Math.cos(t),h/2+r*Math.sin(t)];};
+  if(k&&!square){ // seeds i, i+k, i+2k … lie on one spiral arm: draw all k arms
+    c.strokeStyle=gold;c.lineWidth=Math.max(1,sc*0.18);c.globalAlpha=.85;
+    for(let s=1;s<=k;s++){c.beginPath();for(let i=s;i<=n;i+=k){const [x,y]=P(i);i===s?c.moveTo(x,y):c.lineTo(x,y);}c.stroke();}
+    c.globalAlpha=1;
+  }
+  for(let i=1;i<=n;i++){
+    const [x,y]=P(i);
+    c.beginPath(); c.arc(x,y,Math.max(1.4,sc*0.42),0,Math.PI*2);
+    c.fillStyle = square? (i%2?gold:leaf) : leaf;
+    if(square){c.globalAlpha=0.35+0.65*(i/n);}
+    c.fill(); c.globalAlpha=1;
+  }
+}
+const ph={angle:GOLD,seeds:500,k:21};
+function drawPhyllo(){sunflower($('#phyllo'),ph.seeds,ph.angle,ph.k,false);$('#uniOut').textContent=fmt(packing(ph.angle).eff,1)+' %';}
+/* packing efficiency: mean nearest-neighbour distance vs ideal hexagonal packing (n = 2000 seeds) */
+const packCache={};
+function packing(angle){
+  const key=angle.toFixed(3); if(packCache[key]) return packCache[key];
+  const n=2000,a=angle*Math.PI/180,xs=new Float64Array(n+1),ys=new Float64Array(n+1);
+  for(let i=1;i<=n;i++){const r=Math.sqrt(i),t=i*a;xs[i]=r*Math.cos(t);ys[i]=r*Math.sin(t);}
+  let mn=Infinity,sum=0,cnt=0;
+  for(let i=20;i<=n;i++){let b=Infinity;
+    for(let j=Math.max(1,i-400),e=Math.min(n,i+400);j<=e;j++){if(j===i)continue;const dx=xs[i]-xs[j],dy=ys[i]-ys[j],d=dx*dx+dy*dy;if(d<b)b=d;}
+    b=Math.sqrt(b);if(b<mn)mn=b;sum+=b;cnt++;}
+  return packCache[key]={min:mn,mean:sum/cnt,eff:sum/cnt/1.905*100};
+}
+function setAngle(v){ph.angle=v;$('#angle').value=v;$('#angleOut').textContent=fmt(v,3)+'°';
+  $$('#anglePresets button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.a-v)<1e-6));drawPhyllo();}
+$('#angle').addEventListener('input',e=>setAngle(+e.target.value));
+$$('#anglePresets button').forEach(b=>b.addEventListener('click',()=>setAngle(+b.dataset.a)));
+$('#seeds').addEventListener('input',e=>{ph.seeds=+e.target.value;$('#seedsOut').textContent=ph.seeds;drawPhyllo()});
+$$('#spiral button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#spiral button').forEach(x=>x.setAttribute('aria-pressed',x===b));ph.k=+b.dataset.k;drawPhyllo()}));
+$('#goldenBtn').addEventListener('click',()=>setAngle(+GOLD.toFixed(3)));
+
+/* fib table */
+(function(){
+  const f=[0,1,1]; for(let i=3;i<=16;i++) f[i]=f[i-1]+f[i-2];
+  const rows=[1,2,3,4,5,6,8,10,12,15].map(n=>{const q=f[n+1]/f[n];
+    return `<tr><td class="num" style="text-align:left">${n}</td><td class="num">${f[n]}</td><td class="num ${n>=10?'hl':''}">${fmt(q,6)}</td><td class="num">${fmt(Math.abs(PHI-q),6)}</td></tr>`});
+  $('#fibTable tbody').innerHTML=rows.join('');
+  const k=[]; for(let n=0;n<=5;n++) k.push(`<tr><td class="num" style="text-align:left">${n}</td><td class="num">${3*4**n}</td><td class="num">${fmt(3*(4/3)**n,3)}</td></tr>`);
+  $('#kochTable tbody').innerHTML=k.join('');
+})();
+
+/* population */
+const pp={n0:50,r:.5,K:2000,T:20};
+function drawPop(){
+  const {c,w,h}=setup($('#pop'));
+  const ink=css('--ink'),muted=css('--muted'),line=css('--line'),gold=css('--gold'),leaf=css('--leaf');
+  const L=52,R=14,T=14,B=34, pw=w-L-R, ph_=h-T-B;
+  const ymax=Math.ceil(pp.K*1.25/500)*500;
+  const X=t=>L+t/pp.T*pw, Y=v=>T+ph_-Math.min(v,ymax*1.05)/ymax*ph_;
+  c.clearRect(0,0,w,h); c.font='12px '+css('--f-body'); c.lineWidth=1;
+  c.strokeStyle=line; c.fillStyle=muted; c.textAlign='right'; c.textBaseline='middle';
+  const step=ymax/5;
+  for(let v=0;v<=ymax;v+=step){c.beginPath();c.moveTo(L,Y(v));c.lineTo(w-R,Y(v));c.stroke();c.fillText(Math.round(v),L-6,Y(v));}
+  c.textAlign='center'; c.textBaseline='top';
+  for(let t=0;t<=pp.T;t+=4){c.fillText(t,X(t),T+ph_+6);}
+  c.fillText('t, сағ',w-R-20,T+ph_+18);
+  c.save();c.translate(12,T+ph_/2);c.rotate(-Math.PI/2);c.textBaseline='middle';c.fillText('N',0,0);c.restore();
+  // K line
+  c.setLineDash([5,5]);c.strokeStyle=muted;c.beginPath();c.moveTo(L,Y(pp.K));c.lineTo(w-R,Y(pp.K));c.stroke();c.setLineDash([]);
+  c.fillStyle=muted;c.textAlign='left';c.textBaseline='bottom';c.fillText('K = '+pp.K,L+6,Y(pp.K)-3);
+  // curves
+  c.save();c.beginPath();c.rect(L,T,pw,ph_);c.clip();
+  const curve=(fn,col)=>{c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=200;i++){const t=pp.T*i/200;const v=fn(t);i?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v));}c.stroke();};
+  curve(t=>pp.n0*Math.exp(pp.r*t),gold);
+  const lg=t=>pp.K/(1+((pp.K-pp.n0)/pp.n0)*Math.exp(-pp.r*t));
+  curve(lg,leaf);
+  // inflection point
+  const ti=Math.log((pp.K-pp.n0)/pp.n0)/pp.r;
+  if(ti>0&&ti<pp.T){c.fillStyle=leaf;c.beginPath();c.arc(X(ti),Y(pp.K/2),5,0,Math.PI*2);c.fill();}
+  if(gr.t!=null){const tt=gr.t;c.strokeStyle=muted;c.lineWidth=1;c.setLineDash([2,3]);c.beginPath();c.moveTo(X(tt),T);c.lineTo(X(tt),T+ph_);c.stroke();c.setLineDash([]);
+    c.fillStyle=gold;c.beginPath();c.arc(X(tt),Y(pp.n0*Math.exp(pp.r*tt)),5,0,Math.PI*2);c.fill();
+    c.fillStyle=leaf;c.beginPath();c.arc(X(tt),Y(lg(tt)),6,0,Math.PI*2);c.fill();}
+  c.restore();
+  c.strokeStyle=ink;c.lineWidth=1;c.beginPath();c.moveTo(L,T);c.lineTo(L,T+ph_);c.lineTo(w-R,T+ph_);c.stroke();
+  const td=Math.LN2/pp.r;
+  $('#popRead').innerHTML=`<span>Екі еселену уақыты: <b>${fmt(td,2)} сағ</b></span><span>Ең жылдам өсу (K/2): <b>${ti>0?fmt(ti,1)+' сағ':'—'}</b></span><span>t = 10 сағ: экспон. <b>${fmt(Math.round(pp.n0*Math.exp(pp.r*10)),0)}</b>, логист. <b>${Math.round(lg(10))}</b></span>`;
+}
+$('#n0').addEventListener('input',e=>{pp.n0=+e.target.value;$('#n0Out').textContent=pp.n0;drawPop();drawDish()});
+$('#rr').addEventListener('input',e=>{pp.r=+e.target.value;$('#rOut').textContent=fmt(pp.r,2);drawPop();drawDish()});
+$('#kk').addEventListener('input',e=>{pp.K=+e.target.value;$('#kOut').textContent=pp.K;drawPop();drawDish()});
+const logN=t=>pp.K/(1+((pp.K-pp.n0)/pp.n0)*Math.exp(-pp.r*t));
+/* Petri dish: colony grows on the logistic curve; 450 dots = carrying capacity K */
+const gr={t:null,on:false};
+function drawDish(){
+  const {c,w,h}=setup($('#dish'));c.clearRect(0,0,w,h);
+  const t=gr.t==null?0:gr.t, N=logN(t), R=Math.max(20,Math.min(w,h-24)/2-6), cx=w/2, cy=(h-22)/2+4;
+  c.fillStyle=css('--surface');c.strokeStyle=css('--line');c.lineWidth=3;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.fill();c.stroke();
+  const k=Math.round(Math.min(1,N/pp.K)*450), ga=GOLD*Math.PI/180;
+  c.fillStyle=css('--leaf');
+  for(let i=1;i<=k;i++){const r=(R-6)*Math.sqrt(i/450),a=i*ga;c.beginPath();c.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),2.4,0,Math.PI*2);c.fill();}
+  c.fillStyle=css('--muted');c.font='12px '+css('--f-mono');c.textAlign='center';c.textBaseline='bottom';
+  c.fillText('t = '+fmt(t,1)+' сағ · N = '+Math.round(N),cx,h-2);
+}
+const growBtn=$('#growBtn');
+growBtn.addEventListener('click',()=>{if(gr.on){gr.on=false;growBtn.textContent='Жалғастыру';return;}
+  if(gr.t==null||gr.t>=pp.T) gr.t=0; gr.on=true; growBtn.textContent='Кідірту';});
+
+/* pendulum */
+const pd={L:1,g:9.81,amp:15,m:0.5,sign:1,drag:false,dragTh:0,geo:null,run:!reduce,t:0,last:null,trace:[]};
+const pName={'9.81':'Жер','3.71':'Марс','1.62':'Ай'};
+function period(){return 2*Math.PI*Math.sqrt(pd.L/pd.g)}
+function drawPend(){
+  const {c,w,h}=setup($('#pend'));
+  const ink=css('--ink'),muted=css('--muted'),line=css('--line'),sky=css('--sky'),gold=css('--gold');
+  c.clearRect(0,0,w,h);
+  const narrow=w<520;
+  const pw=narrow?w:w*0.45;
+  const ox=pw/2, oy=24;
+  const maxLen=h-80;
+  const len=40+(pd.L-0.25)/(3.75)*(maxLen-40);
+  pd.geo={ox,oy,len};
+  const T=period(), th=pd.drag?pd.dragTh:pd.sign*pd.amp*Math.PI/180*Math.cos(2*Math.PI*pd.t/T);
+  // ceiling
+  c.strokeStyle=muted;c.lineWidth=2;c.beginPath();c.moveTo(ox-50,oy);c.lineTo(ox+50,oy);c.stroke();
+  // arc guide
+  c.strokeStyle=line;c.lineWidth=1;c.setLineDash([3,4]);c.beginPath();
+  const A=pd.amp*Math.PI/180;c.arc(ox,oy,len,Math.PI/2-A,Math.PI/2+A);c.stroke();
+  c.beginPath();c.moveTo(ox,oy);c.lineTo(ox,oy+len+20);c.stroke();c.setLineDash([]);
+  const bx=ox+len*Math.sin(th), by=oy+len*Math.cos(th);
+  c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();c.moveTo(ox,oy);c.lineTo(bx,by);c.stroke();
+  c.fillStyle=sky;c.beginPath();c.arc(bx,by,8+pd.m*10,0,Math.PI*2);c.fill();
+  if(!narrow){
+    // graph
+    const gx=pw+20, gw=w-gx-14, gy=h/2, ga=(h/2-40);
+    c.strokeStyle=line;c.lineWidth=1;c.beginPath();c.moveTo(gx,gy);c.lineTo(gx+gw,gy);c.stroke();
+    c.beginPath();c.moveTo(gx,gy-ga);c.lineTo(gx,gy+ga);c.stroke();
+    c.fillStyle=muted;c.font='12px '+css('--f-body');c.textAlign='left';c.textBaseline='bottom';
+    c.fillText('θ(t)',gx+6,gy-ga+2);c.textAlign='right';c.textBaseline='top';c.fillText('t, 8 с терезе',gx+gw,gy+4);
+    const win=8;
+    c.strokeStyle=gold;c.lineWidth=2;c.beginPath();
+    const t0=Math.max(0,pd.t-win);
+    for(let i=0;i<=240;i++){const t=t0+win*i/240; if(t>pd.t) break;
+      const v=pd.sign*Math.cos(2*Math.PI*t/T)*pd.amp/45;
+      const x=gx+(t-t0)/win*gw, y=gy-v*ga; i?c.lineTo(x,y):c.moveTo(x,y);}
+    c.stroke();
+  }
+  $('#pendRead').innerHTML=`<span>${pName[pd.g]}: g = <b>${fmt(pd.g,2)} м/с²</b></span><span>Период T = <b>${fmt(T,2)} с</b></span><span>Жиілік ν = <b>${fmt(1/T,3)} Гц</b></span>`;
+}
+function loop(ts){
+  const dt=pd.last!=null?Math.min(0.05,(ts-pd.last)/1000):0;
+  if(dt&&pd.run){pd.t+=dt;drawPend();if(sw.on)swRender();}
+  if(dt&&gr.on){gr.t=Math.min(pp.T,gr.t+dt*2);if(gr.t>=pp.T){gr.on=false;growBtn.textContent='Қайта өсіру';}drawPop();drawDish();}
+  pd.last=ts; requestAnimationFrame(loop);
+}
+/* stopwatch for experiment 3 (runs on simulation time) */
+const sw={on:false,start:0,el:0};
+function swRender(){if(sw.on)sw.el=Math.max(0,pd.t-sw.start);const T=period();
+  const tEl=$('#swTime'),cEl=$('#swCount'); if(!tEl)return;
+  tEl.textContent=fmt(sw.el,2)+' с'; cEl.textContent=Math.floor(sw.el/T+1e-9);}
+function swReset(){sw.on=false;sw.el=0;const b=$('#swBtn');if(b)b.textContent='Секундомерді қосу';swRender();}
+/* drag the bob to set the starting angle */
+const cvP=$('#pend');
+function pendAngle(e){const r=cvP.getBoundingClientRect(),g=pd.geo,x=e.clientX-r.left-g.ox,y=e.clientY-r.top-g.oy;
+  const lim=45*Math.PI/180;return Math.max(-lim,Math.min(lim,Math.atan2(x,Math.max(y,1))));}
+cvP.addEventListener('pointerdown',e=>{if(!pd.geo)return;const r=cvP.getBoundingClientRect(),g=pd.geo;
+  const x=e.clientX-r.left-g.ox,y=e.clientY-r.top-g.oy; if(Math.hypot(x,y)>g.len+60||x>g.len+60)return;
+  pd.drag=true;try{cvP.setPointerCapture(e.pointerId)}catch(_){}cvP.style.cursor='grabbing';pd.dragTh=pendAngle(e);swReset();drawPend();});
+cvP.addEventListener('pointermove',e=>{if(pd.drag){pd.dragTh=pendAngle(e);const d=Math.round(Math.abs(pd.dragTh)*180/Math.PI);$('#ampOut').textContent=d+'°';drawPend();}});
+['pointerup','pointercancel'].forEach(ev=>cvP.addEventListener(ev,()=>{if(!pd.drag)return;pd.drag=false;cvP.style.cursor='';
+  const d=Math.max(1,Math.round(Math.abs(pd.dragTh)*180/Math.PI));pd.amp=d;pd.sign=pd.dragTh<0?-1:1;pd.t=0;
+  $('#amp').value=d;$('#ampOut').textContent=d+'°';
+  if(!pd.run){pd.run=true;pBtn.textContent='Тоқтату';}drawPend();}));
+$('#mass').addEventListener('input',e=>{pd.m=+e.target.value;$('#massOut').textContent=fmt(pd.m,1)+' кг';drawPend()});
+$('#len').addEventListener('input',e=>{pd.L=+e.target.value;$('#lenOut').textContent=fmt(pd.L,2)+' м';pd.t=0;swReset();drawPend()});
+$('#amp').addEventListener('input',e=>{pd.amp=+e.target.value;$('#ampOut').textContent=pd.amp+'°';drawPend()});
+$$('#planet button').forEach(b=>b.addEventListener('click',()=>{$$('#planet button').forEach(x=>x.setAttribute('aria-pressed',x===b));pd.g=+b.dataset.g;pd.t=0;swReset();drawPend()}));
+const pBtn=$('#pendBtn'); pBtn.textContent=pd.run?'Тоқтату':'Іске қосу';
+pBtn.addEventListener('click',()=>{pd.run=!pd.run;pBtn.textContent=pd.run?'Тоқтату':'Іске қосу'});
+
+/* fractal tree */
+const tr={depth:9,ang:25,q:.72};
+function drawTree(){
+  if(tr.anim) return;
+  const {c,w,h}=setup($('#tree'));
+  c.clearRect(0,0,w,h);
+  const leaf=css('--leaf'),gold=css('--gold'),ink=css('--muted');
+  const a=tr.ang*Math.PI/180;
+  // trunk length so tree fits: total height ≈ L/(1-q)
+  const L0=Math.min((h-20)*(1-tr.q)*0.95,w*0.22);
+  function br(x,y,len,dir,d){
+    if(d===0) return;
+    const x2=x+len*Math.cos(dir), y2=y+len*Math.sin(dir);
+    c.strokeStyle= d===1? gold : (d<=3? leaf : ink);
+    c.lineWidth=Math.max(0.7,d*0.9);
+    c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();
+    tr.count++; if(d===1) tr.tips++;
+    br(x2,y2,len*tr.q,dir-a,d-1); br(x2,y2,len*tr.q,dir+a,d-1);
+  }
+  c.lineCap='round';
+  tr.count=0; tr.tips=0;
+  br(w/2,h-10,L0,-Math.PI/2,tr.depth);
+  const n=tr.depth, branches=tr.count, tips=tr.tips;
+  $('#treeRead').innerHTML=`<span>Бұтақ саны: <b>2ⁿ − 1 = ${fmt(branches,0)}</b></span><span>Ұштар (жапырақтар): <b>${fmt(tips,0)}</b></span><span>Ең кіші бұтақ: <b>q${toSup(n-1)} ≈ ${fmt(tr.q**(n-1),4)}</b> · діңнің ұзындығы</span>`;
+}
+function toSup(n){return String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')}
+$('#depth').addEventListener('input',e=>{tr.depth=+e.target.value;$('#depthOut').textContent=tr.depth;drawTree()});
+$('#tang').addEventListener('input',e=>{tr.ang=+e.target.value;$('#tangOut').textContent=tr.ang+'°';drawTree()});
+$('#ratio').addEventListener('input',e=>{tr.q=+e.target.value;$('#ratioOut').textContent=fmt(tr.q,2);drawTree()});
+
+/* ===== research experiments ===== */
+const EXP={};
+function plot(cv,o){
+  const {c,w,h}=setup(cv);c.clearRect(0,0,w,h);
+  const muted=css('--muted'),line=css('--line'),ink=css('--ink'),gold=css('--gold'),leaf=css('--leaf');
+  const L=48,R=12,T=12,B=34,pw=w-L-R,ph_=h-T-B;
+  const X=x=>L+(x-o.xr[0])/(o.xr[1]-o.xr[0])*pw, Y=y=>T+ph_-(y-o.yr[0])/(o.yr[1]-o.yr[0])*ph_;
+  c.font='11px '+css('--f-mono');c.lineWidth=1;c.strokeStyle=line;c.fillStyle=muted;
+  for(let i=0;i<=5;i++){const v=o.yr[0]+(o.yr[1]-o.yr[0])*i/5;c.beginPath();c.moveTo(L,Y(v));c.lineTo(w-R,Y(v));c.stroke();
+    c.textAlign='right';c.textBaseline='middle';c.fillText(fmt(v,o.yd||0),L-5,Y(v));}
+  for(let i=0;i<=5;i++){const v=o.xr[0]+(o.xr[1]-o.xr[0])*i/5;c.textAlign='center';c.textBaseline='top';c.fillText(fmt(v,o.xd||0),X(v),T+ph_+4);}
+  c.font='12px '+css('--f-body');c.textAlign='right';c.textBaseline='bottom';c.fillText(o.xl,w-R,h-1);
+  c.save();c.translate(11,T+ph_/2);c.rotate(-Math.PI/2);c.textAlign='center';c.textBaseline='middle';c.fillText(o.yl,0,0);c.restore();
+  c.strokeStyle=ink;c.beginPath();c.moveTo(L,T);c.lineTo(L,T+ph_);c.lineTo(w-R,T+ph_);c.stroke();
+  if(o.vline!=null){c.strokeStyle=gold;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(o.vline),T);c.lineTo(X(o.vline),T+ph_);c.stroke();c.setLineDash([]);}
+  c.save();c.beginPath();c.rect(L,T,pw,ph_);c.clip();
+  if(o.fn){c.strokeStyle=leaf;c.lineWidth=2;c.beginPath();for(let i=0;i<=120;i++){const x=o.xr[0]+(o.xr[1]-o.xr[0])*i/120,y=o.fn(x);i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y));}c.stroke();}
+  if(o.bars){const bw=pw/(o.xr[1]-o.xr[0])*0.6;c.fillStyle=gold;o.pts.forEach(p=>c.fillRect(X(p[0])-bw/2,Y(p[1]),bw,Y(o.yr[0])-Y(p[1])));}
+  else{c.fillStyle=gold;c.strokeStyle=ink;o.pts.forEach(p=>{c.beginPath();c.arc(X(p[0]),Y(p[1]),5,0,Math.PI*2);c.fill();c.stroke();});}
+  c.restore();
+  if(!o.pts.length){c.fillStyle=muted;c.font='13px '+css('--f-body');c.textAlign='center';c.textBaseline='middle';c.fillText('Өлшеулер осы жерде графикке түседі',L+pw/2,T+ph_/2);}
+}
+const niceMax=(v,step)=>Math.max(step,Math.ceil(v*1.1/step)*step);
+function mountExp(cfg){
+  const host=document.querySelector(`[data-exp="${cfg.id}"]`);
+  let rows=[]; try{rows=JSON.parse(localStorage.getItem('tm-'+cfg.id)||'[]')}catch(e){rows=[]}
+  host.innerHTML=`<div class="exp-head"><span class="eyebrow">Зерттеу жұмысы ${cfg.n}</span><span class="done-pill" hidden>Орындалды</span></div>
+  <h3>${cfg.title}</h3>
+  <div class="exp-grid">
+    <div class="stack" style="min-width:0">
+      <p><b>Мақсаты:</b> ${cfg.goal}</p>
+      <fieldset class="hyp"><legend><b>1. Болжам жасаңыз</b></legend>${cfg.hyps.map((t,i)=>`<label class="opt" for="${cfg.id}h${i}"><input type="radio" name="${cfg.id}h" id="${cfg.id}h${i}" value="${i}">${t}</label>`).join('')}</fieldset>
+      <div><b>2. Жұмыс барысы</b><ol class="steps">${cfg.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+      ${cfg.extra||''}
+    </div>
+    <div class="stack" style="min-width:0">
+      <div class="btnrow"><button class="btn" data-rec>Өлшеуді кестеге жазу</button><button class="btn ghost" data-clr>Кестені тазарту</button></div>
+      <p class="fb" data-msg aria-live="polite"></p>
+      <div class="tbl-wrap"><table><thead><tr><th>№</th>${cfg.cols.map(c=>`<th style="text-align:right">${c[1]}</th>`).join('')}</tr></thead><tbody data-body></tbody></table></div>
+      <div class="lab-canvas"><canvas height="210" data-chart role="img" aria-label="${cfg.chartLabel}"></canvas></div>
+      <b>3. Қорытынды</b>
+      <button class="btn ghost" data-con>Қорытынды жасау</button>
+      <div class="why" data-out hidden></div>
+    </div>
+  </div>`;
+  const q=s=>host.querySelector(s), msg=q('[data-msg]');
+  const save=()=>{try{localStorage.setItem('tm-'+cfg.id,JSON.stringify(rows))}catch(e){}};
+  const say=(t,ok)=>{msg.className='fb '+(ok?'ok':'bad');msg.innerHTML=t;};
+  function render(){
+    q('[data-body]').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="num" style="text-align:left">${i+1}</td>${cfg.cols.map(c=>`<td class="num">${c[2]==null?r[c[0]]:fmt(r[c[0]],c[2])}</td>`).join('')}</tr>`).join('')
+      :`<tr><td class="empty" colspan="${cfg.cols.length+1}">Әзірге өлшеу жоқ. Зертханада параметрді таңдап, «Өлшеуді кестеге жазу» батырмасын басыңыз.</td></tr>`;
+    cfg.chart(q('[data-chart]'),rows);
+  }
+  q('[data-rec]').addEventListener('click',()=>{const r=cfg.record();if(typeof r==='string'){say(r,false);return;}
+    if(rows.length>=12){say('Кестеде 12 өлшеу бар. Жаңасын жазу үшін кестені тазартыңыз.',false);return;}
+    rows.push(r);save();render();say('Өлшеу №'+rows.length+' кестеге жазылды.',true);});
+  q('[data-clr]').addEventListener('click',()=>{rows=[];save();render();q('[data-out]').hidden=true;say('',true);});
+  q('[data-con]').addEventListener('click',()=>{
+    const sel=host.querySelector(`input[name=${cfg.id}h]:checked`);
+    if(!sel){say('Алдымен 1-қадамда болжам таңдаңыз.',false);return;}
+    const res=cfg.conclude(rows); if(res.need){say(res.need,false);return;}
+    const hypOk=+sel.value===cfg.correct;
+    const out=q('[data-out]');out.hidden=false;
+    out.innerHTML=`<b>Қорытынды</b><span>${res.text}</span><span><b style="color:${hypOk?'var(--ok)':'var(--bad)'}">${hypOk?'Болжамыңыз расталды.':'Болжамыңыз расталмады.'}</b> Дұрыс болжам: «${cfg.hyps[cfg.correct]}».</span>`;
+    say('',true);done[cfg.id]=true;saveDone();renderProgress();});
+  EXP[cfg.id]={draw:render};
+  if(cfg.init) cfg.init(host);
+  render();
+}
+
+/* E1: phyllotaxis */
+mountExp({id:'e1',n:1,title:'Қай бұрышта тұқымдар ең тығыз орналасады?',
+  goal:'бұру бұрышын өзгертіп, тұқымдардың кеңістікті толтыру тиімділігін өлшеу және ең тиімді бұрышты табу.',
+  hyps:['Бұрыш неғұрлым үлкен болса, тұқымдар соғұрлым тығыз орналасады','Ең тығыз орналасу алтын бұрыш (137,5°) маңында болады','Бұрыш тұқымдардың орналасуына әсер етпейді'],correct:1,
+  steps:['Зертханада сырғытпаның астындағы «130°» батырмасын басып, өлшеуді жазыңыз.','135°, 137°, 137,5°, 138°, 140° батырмаларын кезекпен басып, әр жолы өлшеуді жазыңыз. Сырғытпамен басқа бұрыштарды да өлшеп көріңіз.','Графиктен тиімділік ең жоғары болған бұрышты табыңыз.','Суреттегі тұқымдар арасында бос «сәулелер» қай бұрыштарда пайда болатынын бақылаңыз.'],
+  extra:`<p class="muted" style="font-size:.88rem">Толтыру тиімділігі 2000 тұқымның ең жақын көршілерге дейінгі орташа қашықтығын мінсіз алтыбұрышты орналасумен (ара ұясы) салыстырады. 100 % — мінсіз тығыз орналасу.</p>`,
+  cols:[['angle','Бұрыш θ, °',3],['min','Ең кіші қашықтық',3],['mean','Орташа қашықтық',3],['eff','Тиімділік, %',1]],
+  chartLabel:'Толтыру тиімділігінің бұрышқа тәуелділігі',
+  record(){const p=packing(ph.angle);return {angle:ph.angle,min:p.min,mean:p.mean,eff:p.eff};},
+  chart(cv,rows){plot(cv,{xr:[130,145],yr:[0,100],xl:'θ, °',yl:'%',vline:GOLD,pts:rows.map(r=>[r.angle,r.eff])});},
+  conclude(rows){
+    if(new Set(rows.map(r=>r.angle.toFixed(1))).size<5) return {need:'Қорытынды жасау үшін кемінде 5 түрлі бұрыштағы өлшеу керек.'};
+    if(!rows.some(r=>Math.abs(r.angle-GOLD)<0.3)) return {need:'Кестеде алтын бұрышқа (137,5°) жақын өлшеу жоқ. «Алтын бұрышқа қайтару» батырмасын басып, өлшеуді жазыңыз.'};
+    const best=rows.reduce((a,b)=>b.eff>a.eff?b:a), near=Math.abs(best.angle-GOLD)<0.3;
+    return {text:`Ең жоғары тиімділік (${fmt(best.eff,1)} %) θ = ${fmt(best.angle,3)}° кезінде шықты. ${near?'Бұл — алтын бұрыш.':'Алтын бұрыштың маңын жиірек өлшеп көріңіз.'} Бұрыш толық айналымның рационал бөлігіне (мысалы, 135° = 3/8 айналым) жақын болса, тұқымдар түзу сәулелерге тізіліп, арасында бос орын қалады. φ — «ең иррационал» сан, сондықтан 137,5° бұрышта ешбір сәуле пайда болмайды. Өсімдік табиғи сұрыпталу арқылы осы бұрышты «таңдаған».`};}
+});
+
+/* E2: population */
+mountExp({id:'e2',n:2,title:'Өсу жылдамдығы колонияның толуына қалай әсер етеді?',
+  goal:'r өсу жылдамдығын өзгертіп, колонияның ортаның сыйымдылығының жартысына (K/2) жету уақытын өлшеу.',
+  hyps:['r екі есе артса, K/2-ге жету уақыты екі есе кемиді','r өзгергенмен, уақыт өзгермейді','r екі есе артса, уақыт төрт есе кемиді'],correct:0,
+  steps:['N₀ = 50 және K = 2000 мәндерін өзгертпей қалдырыңыз.','r = 0,30 қойып, «Колонияны өсіру» батырмасын басыңыз. Табақшаның жартысы толғанда кідіртіп, өлшеуді жазыңыз.','r = 0,60 және r = 1,20 үшін тәжірибені қайталаңыз. Тағы 1–2 мән таңдаңыз.','Кестедегі r · t көбейтіндісін салыстырыңыз.'],
+  cols:[['n0','N₀',0],['r','r, сағ⁻¹',2],['K','K',0],['t','t(K/2), сағ',2],['rt','r · t',2]],
+  chartLabel:'K/2-ге жету уақытының өсу жылдамдығына тәуелділігі',
+  record(){const t=Math.log((pp.K-pp.n0)/pp.n0)/pp.r; if(!(t>0)) return 'N₀ мәні K/2-ден кіші болуы керек.';
+    return {n0:pp.n0,r:pp.r,K:pp.K,t,rt:pp.r*t};},
+  chart(cv,rows){const m=rows.length?rows.reduce((s,r)=>s+r.rt,0)/rows.length:null;
+    plot(cv,{xr:[0,1.25],xd:2,yr:[0,niceMax(Math.max(10,...rows.map(r=>r.t)),5)],xl:'r, сағ⁻¹',yl:'t, сағ',pts:rows.map(r=>[r.r,r.t]),fn:m?(x=>m/Math.max(x,0.01)):null});},
+  conclude(rows){
+    const key=r=>r.n0+'|'+r.K, groups={}; rows.forEach(r=>(groups[key(r)]=groups[key(r)]||[]).push(r));
+    const g=Object.values(groups).sort((a,b)=>b.length-a.length)[0]||[];
+    if(new Set(g.map(r=>r.r)).size<3) return {need:'N₀ мен K бірдей болғанда кемінде 3 түрлі r мәнімен өлшеу керек.'};
+    const m=g.reduce((s,r)=>s+r.rt,0)/g.length;
+    return {text:`N₀ = ${g[0].n0}, K = ${g[0].K} болғанда барлық өлшеуде r · t ≈ ${fmt(m,2)}, яғни тұрақты. Демек t = ${fmt(m,2)} / r: уақыт өсу жылдамдығына кері пропорционал. Графиктегі қисық — гипербола. Табиғатта жылы, қоректі ортада (r үлкен) бактериялар табақшаны тез толтырады, ал суықта (r кіші) баяу. Тағам өнімдерін тоңазытқышта сақтау осыған негізделген.`};}
+});
+
+/* E3: pendulum */
+mountExp({id:'e3',n:3,title:'Маятник периоды неге тәуелді? Секундомермен өлшеу',
+  goal:'10 толық тербелістің уақытын секундомермен өлшеп, периодтың жіп ұзындығына және жүк массасына тәуелділігін анықтау, тәжірибеден g мәнін табу.',
+  hyps:['Жүк ауыр болса, маятник жылдамырақ тербеледі','Период жіптің ұзындығына тәуелді, ал массаға тәуелді емес','Период ешнәрсеге тәуелді емес'],correct:1,
+  steps:['Зертханада L = 1 м, m = 0,5 кг қойыңыз. Маятник қозғалып тұрсын.','«Секундомерді қосу» батырмасын басыңыз. Есептегіш 10 болған сәтте секундомерді тоқтатып, өлшеуді жазыңыз.','Ұзындығы бірдей, бірақ массасы басқа (мысалы, 1 кг) жүкпен қайталаңыз.','L = 0,5 м, 2 м, 3 м, 4 м үшін өлшеңіз. T² мен L графигіне қараңыз.'],
+  extra:`<div class="sw"><span class="t" id="swTime">0,00 с</span><span class="c">Толық тербелістер: <b id="swCount">0</b></span><button class="btn" id="swBtn">Секундомерді қосу</button></div>`,
+  cols:[['L','L, м',2],['m','m, кг',1],['g','g, м/с²',2],['t10','t₁₀, с',2],['T','T, с',3],['T2','T², с²',2]],
+  chartLabel:'Период квадратының жіп ұзындығына тәуелділігі',
+  init(){const b=$('#swBtn');b.addEventListener('click',()=>{
+    if(!pd.run){pd.run=true;pBtn.textContent='Тоқтату';}
+    if(sw.on){sw.on=false;b.textContent='Қайта өлшеу';swRender();}
+    else{sw.start=pd.t;sw.el=0;sw.on=true;b.textContent='Секундомерді тоқтату';swRender();}});},
+  record(){ if(sw.on) return 'Алдымен секундомерді тоқтатыңыз.';
+    if(sw.el<=0) return 'Секундомермен 10 толық тербелісті өлшеңіз.';
+    const T=sw.el/10, Tt=period();
+    if(Math.abs(T-Tt)/Tt>0.08) return `Өлшеу дәл емес: ${fmt(sw.el,2)} с ішінде ${Math.floor(sw.el/Tt)} тербеліс болды. Секундомерді есептегіш дәл 10 болғанда тоқтатыңыз.`;
+    return {L:pd.L,m:pd.m,g:pd.g,t10:sw.el,T,T2:T*T};},
+  chart(cv,rows){const gg=rows.length?rows[rows.length-1].g:null, rs=rows.filter(r=>r.g===gg);
+    const k=rs.length?rs.reduce((s,r)=>s+r.L*r.T2,0)/rs.reduce((s,r)=>s+r.L*r.L,0):null;
+    plot(cv,{xr:[0,4],xd:1,yr:[0,niceMax(Math.max(5,...rows.map(r=>r.T2)),5)],xl:'L, м',yl:'T², с²',pts:rows.map(r=>[r.L,r.T2]),fn:k?(x=>k*x):null});},
+  conclude(rows){
+    const gg=rows.length?rows[rows.length-1].g:null, rs=rows.filter(r=>r.g===gg);
+    if(new Set(rs.map(r=>r.L)).size<3) return {need:'Бір планетада кемінде 3 түрлі ұзындықпен өлшеу керек.'};
+    const k=rs.reduce((s,r)=>s+r.L*r.T2,0)/rs.reduce((s,r)=>s+r.L*r.L,0), gexp=4*Math.PI*Math.PI/k, err=Math.abs(gexp-gg)/gg*100;
+    const byL={};rs.forEach(r=>(byL[r.L]=byL[r.L]||[]).push(r));
+    const mass=Object.values(byL).find(a=>new Set(a.map(r=>r.m)).size>1);
+    const massTxt=mass?` L = ${fmt(mass[0].L,2)} м болғанда массасы әртүрлі жүктердің периоды іс жүзінде бірдей шықты (${mass.map(r=>fmt(r.T,2)+' с').join(', ')}). Демек период массаға тәуелді емес.`:' Массаның әсерін тексеру үшін ұзындығы бірдей, массасы әртүрлі екі өлшеу жасап көріңіз.';
+    return {text:`T² пен L графигі координат басынан өтетін түзу: T² = ${fmt(k,3)}·L. Демек T² ∝ L, яғни период ұзындықтың квадрат түбіріне пропорционал. Түзудің көлбеуінен g = 4π² / k ≈ ${fmt(gexp,2)} м/с² (кестедегі мән ${fmt(gg,2)} м/с², қателік ${fmt(err,1)} %).${massTxt}`};}
+});
+
+/* E4: fractal tree */
+mountExp({id:'e4',n:4,title:'Фракталдық ағаштағы бұтақ саны тереңдікке қалай тәуелді?',
+  goal:'рекурсия тереңдігін өзгертіп, ағаштағы бұтақтарды санау және сан тізбегінің заңдылығын табу.',
+  hyps:['Әр деңгейде бұтақ саны бірдей санға артады (1, 2, 3, 4, …)','Әр деңгейде жаңа бұтақтар саны екі есе артады, барлығы 2ⁿ − 1','Бұтақ саны тармақталу бұрышына тәуелді'],correct:1,
+  steps:['Тереңдікті n = 1 етіп қойып, өлшеуді жазыңыз. Бағдарлама сызылған бұтақтарды өзі санайды.','n = 2, 3, 4, 5, 6 үшін қайталаңыз.','Бір тереңдікте бұрышты өзгертіп, тағы бір өлшеу жазыңыз.','Көршілес өлшеулердегі бұтақ санын салыстырыңыз: айырмасы немесе қатынасы қандай?'],
+  cols:[['n','Тереңдік n',null],['ang','Бұрыш, °',null],['count','Бұтақ саны',null],['tips','Ұштар',null],['formula','2ⁿ − 1',null]],
+  chartLabel:'Бұтақ санының рекурсия тереңдігіне тәуелділігі',
+  record(){drawTree();return {n:tr.depth,ang:tr.ang,count:tr.count,tips:tr.tips,formula:2**tr.depth-1};},
+  chart(cv,rows){const pts={};rows.forEach(r=>pts[r.n]=r.count);
+    plot(cv,{xr:[0,13],bars:true,yr:[0,niceMax(Math.max(10,...rows.map(r=>r.count)),10)],xl:'n',yl:'бұтақ',pts:Object.entries(pts).map(([n,c])=>[+n,c])});},
+  conclude(rows){
+    const ns=[...new Set(rows.map(r=>r.n))].sort((a,b)=>a-b);
+    if(ns.length<4) return {need:'Кемінде 4 түрлі тереңдікпен өлшеу керек.'};
+    const all=rows.every(r=>r.count===r.formula);
+    const byN={};rows.forEach(r=>(byN[r.n]=byN[r.n]||[]).push(r));
+    const angTxt=Object.values(byN).some(a=>new Set(a.map(r=>r.ang)).size>1)?' Бір тереңдікте бұрышты өзгерткенде бұтақ саны өзгермеді: бұрыш тек ағаштың пішініне әсер етеді.':'';
+    return {text:`Барлық өлшеуде бұтақ саны ${all?'2ⁿ − 1 формуласымен дәл сәйкес келді':'2ⁿ − 1 формуласына жақын'}. Әр жаңа деңгейде ұштар саны екі есе артады: 1, 2, 4, 8, … Бұл — еселігі q = 2 болатын геометриялық прогрессия, ал бұтақтардың жалпы саны оның қосындысы: 1 + 2 + 4 + … + 2ⁿ⁻¹ = 2ⁿ − 1.${angTxt} Адамның өкпесінде бронхтар шамамен 23 рет тармақталады, сондықтан ең ұсақ тармақтардың саны 2²³ ≈ 8 миллионға жетеді.`};}
+});
+
+/* tasks */
+const answers={
+  t1:{v:21,tol:0,ok:'Дұрыс! 8-ден кейінгі Фибоначчи саны 13, ал 8 + 13 = 21. Бұл да Фибоначчи саны.',bad:'Әзірге дұрыс емес. Алдымен 8-ден кейінгі Фибоначчи санын табыңыз.'},
+  t2:{v:4096,tol:0,ok:'Дұрыс! 4 сағатта 12 бөліну болады, сондықтан 2¹² = 4096.',bad:'Әзірге дұрыс емес. 240 минутта 20 минуттық аралық неше рет бар екенін есептеңіз.'},
+  t3:{v:3.17,tol:0.015,ok:'Дұрыс! T = 2π·√'+F('2,5','9,81')+' ≈ 3,17 с.',bad:'Әзірге дұрыс емес. √'+F('2,5','9,81')+' ≈ 0,505 екенін тексеріп, оны 2π-ге көбейтіңіз.'},
+  t4:{v:64,tol:0.01,ok:'Дұрыс! 27 · ('+F(4,3)+')³ = 27 · '+F(64,27)+' = 64 см.',bad:'Әзірге дұрыс емес. Периметр әр қадамда '+F(4,3)+' есе артатынын ескеріңіз.'}
+};
+$$('[data-check]').forEach(b=>{
+  const id=b.dataset.check, inp=$('#'+id+'in');
+  const check=()=>{
+    const raw=inp.value.trim().replace(',','.').replace(/\s/g,'');
+    const fb=$('#'+id+'fb'), a=answers[id];
+    if(raw===''||isNaN(+raw)){fb.className='fb bad';fb.textContent='Жауапты сан түрінде жазыңыз.';return;}
+    if(Math.abs(+raw-a.v)<=a.tol+1e-9){fb.className='fb ok';fb.innerHTML=a.ok;done[id]=true;saveDone();renderProgress();}
+    else{fb.className='fb bad';fb.innerHTML=a.bad;}
+  };
+  b.addEventListener('click',check);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+});
+
+/* quiz */
+const Q=[
+  ['Фибоначчи тізбегінің 10-мүшесі қандай? (F<sub>1</sub> = F<sub>2</sub> = 1)',['34','55','89','144'],1,'1, 1, 2, 3, 5, 8, 13, 21, 34, 55. Оныншы мүше 55.'],
+  ['Алтын қима φ санының жуық мәні қандай?',['1,414','1,618','2,718','3,142'],1,'φ = '+F('1 + √5',2)+' ≈ 1,618. Қалғандары: √2, e және π.'],
+  ['Күнбағыс тұқымдары қай бұрышпен орналасқанда кеңістік ең тығыз толады?',['90°','120°','137,5°','180°'],2,'Алтын бұрыш: 360°·(1 − '+F(1,'φ')+') ≈ 137,5°.'],
+  ['Күнбағыстағы екі бағыттағы спиральдар саны жиі қай жұп болады?',['30 және 50','32 және 64','34 және 55','40 және 60'],2,'Спиральдар саны көршілес Фибоначчи сандары болады: 34 және 55.'],
+  ['Бактерия әр 20 минут сайын екі еселенсе, 2 сағаттан кейін 1 бактериядан қанша бактерия болады?',['12','32','64','128'],2,'2 сағатта 6 бөліну болады: 2⁶ = 64.'],
+  ['Логистикалық модельдегі K параметрі нені білдіреді?',['Өсу жылдамдығын','Бастапқы санды','Ортаның сыйымдылығын','Екі еселену уақытын'],2,'K — орта қамтамасыз ете алатын популяцияның ең үлкен саны.'],
+  ['Маятник ұзындығын 4 есе арттырса, периоды қалай өзгереді?',['4 есе артады','2 есе артады','Өзгермейді','2 есе кемиді'],1,'T ∝ √L, сондықтан √4 = 2 есе артады.'],
+  ['Сол маятникті Жерден Айға апарса, периоды қалай өзгереді?',['Артады','Кемиді','Өзгермейді','Нөлге тең болады'],0,'Айда g кіші (1,62 м/с²), ал T = 2π√'+F('L','g')+', бөлім кішірейгенде бөлшек үлкейеді, сондықтан период артады.'],
+  ['Фракталдың негізгі қасиеті қандай?',['Симметриялы болуы','Өзін-өзі ұқсастығы','Тек түзу сызықтардан тұруы','Ауданының шексіз болуы'],1,'Фракталдың бөлігі бүтін пішіннің кішірейтілген көшірмесіне ұқсайды.'],
+  ['Кох қар ұшқынының периметрі әр қадамда қалай өзгереді?',['2 есе артады','3 есе артады',F(4,3)+' есе артады','Өзгермейді'],2,'Кесінділер саны 4 есе артып, ұзындығы 3 есе кемиді: '+F(4,3)+'.']
+];
+const form=$('#quizForm');
+form.innerHTML=Q.map((q,i)=>`<div class="q"><fieldset><legend>${i+1}. ${q[0]}</legend>${q[1].map((o,j)=>`<label class="opt" for="q${i}o${j}"><input type="radio" name="q${i}" id="q${i}o${j}" value="${j}">${o}</label>`).join('')}</fieldset><p class="expl" hidden>${q[3]}</p></div>`).join('')+
+ `<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" class="btn">Нәтижені көру</button><button type="button" class="btn ghost" id="quizReset">Қайта бастау</button></div>`;
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let score=0, missing=0;
+  Q.forEach((q,i)=>{
+    const sel=form.querySelector(`input[name=q${i}]:checked`);
+    const box=form.querySelectorAll('.q')[i];
+    box.querySelectorAll('.opt').forEach((l,j)=>{l.classList.remove('right','wrong');if(j===q[2])l.classList.add('right');});
+    if(!sel){missing++;} else if(+sel.value===q[2]) score++; else sel.parentElement.classList.add('wrong');
+    box.querySelector('.expl').hidden=false;
+  });
+  $('#scoreBox').hidden=false;
+  $('#scoreNum').textContent=score+'/10';
+  $('#scoreText').textContent= score>=8 ? 'Тест тапсырылды. Төрт модульдің негізгі ұғымдарын жақсы меңгергенсіз.' :
+     `Тағы бір рет көріңіз. Қате жауаптардың түсіндірмесін оқып, тиісті модульге қайта оралыңыз.${missing? ' Жауап берілмеген сұрақ: '+missing+'.' :''}`;
+  if(score>=8){done.quiz=true;saveDone();renderProgress();}
+  $('#scoreBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+});
+$('#quizReset').addEventListener('click',()=>{form.reset();form.querySelectorAll('.opt').forEach(l=>l.classList.remove('right','wrong'));form.querySelectorAll('.expl').forEach(p=>p.hidden=true);$('#scoreBox').hidden=true;});
+
+/* glossary */
+const G=[
+  ['Тізбек','Натурал сандар жиынында анықталған функция: a₁, a₂, a₃, …'],
+  ['Рекуррентті формула','Тізбектің мүшесін алдыңғы мүшелер арқылы өрнектейтін формула.'],
+  ['Фибоначчи сандары','Әр мүшесі алдыңғы екі мүшенің қосындысына тең тізбек: 1, 1, 2, 3, 5, 8, …'],
+  ['Алтын қима (φ)','Бүтіннің үлкен бөлікке қатынасы үлкен бөліктің кіші бөлікке қатынасына тең болатын бөлу; φ ≈ 1,618.'],
+  ['Филлотаксис','Өсімдік сабағында жапырақтардың, тұқымдардың реттеліп орналасуы.'],
+  ['Алтын бұрыш','Шеңберді алтын қима бойынша бөлгенде шығатын кіші бұрыш, ≈ 137,5°.'],
+  ['Көрсеткіштік функция','y = aˣ түріндегі функция (a > 0, a ≠ 1); тұрақты пайызбен өсуді сипаттайды.'],
+  ['Логистикалық өсу','Бастапқыда көрсеткіштік, кейін ортаның сыйымдылығына жақындағанда баяулайтын өсу.'],
+  ['Ортаның сыйымдылығы (K)','Орта ұзақ уақыт қамтамасыз ете алатын популяцияның ең үлкен саны.'],
+  ['Гармоникалық тербеліс','Шамасы синус немесе косинус заңымен өзгеретін периодты қозғалыс.'],
+  ['Период (T)','Бір толық тербеліске кететін уақыт, секундпен өлшенеді.'],
+  ['Жиілік (ν)','Бір секундтағы тербелістер саны: ν = '+F(1,'T')+', герцпен (Гц) өлшенеді.'],
+  ['Фрактал','Кез келген бөлігі бүтінге ұқсайтын, өзін-өзі ұқсас геометриялық фигура.'],
+  ['Рекурсия','Функцияның немесе алгоритмнің өзін-өзі шақыруы; міндетті түрде тоқтау шарты болады.']
+];
+$('#glossList').innerHTML=G.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
+
+/* draw all */
+function drawAll(){sunflower($('#heroSun'),600,GOLD,0,true);drawPhyllo();drawPop();drawDish();drawPend();drawTree();Object.values(EXP).forEach(e=>e.draw());}
+showPage(); drawAll(); renderProgress(); requestAnimationFrame(loop);
+let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,120)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawAll);
+new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts) document.fonts.ready.then(drawAll);
+})();
+</script>
